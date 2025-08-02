@@ -39,7 +39,7 @@ class HomeController extends Controller
             ['type', 'UTAMA'],
         ])->get();
 
-        if (auth()->user()->hasRole('admin')) {
+        if (Auth::user()->hasRole('admin')) {
 
             $total = 0;
             $products = Product::with('order_product')->orderBy('id')->get()->groupBy(function($data) { return $data->qty; });;
@@ -108,6 +108,15 @@ class HomeController extends Controller
 
             $items = \App\Models\Item::whereIn('id', $history_harga_by_item->keys())->get();
 
+            // Data untuk dashboard baru
+            $totalUsers = User::count();
+            $totalTransactions = Transaction::whereDate('created_at', today())->count();
+            $totalIncome = Transaction::where('status', 'SUCCESS')
+                ->whereMonth('created_at', now()->month)
+                ->whereYear('created_at', now()->year)
+                ->sum('total_harga');
+            $totalProducts = Item::count();
+
             return view('admin.dashboard.index',[
                 'title' => 'Dashboard',
                 'products' => $products,
@@ -129,9 +138,14 @@ class HomeController extends Controller
                 'history_harga_micin_gudang_a' => $history_harga_micin_gudang_a,
                 'history_harga_by_item' => $history_harga_by_item,
                 'items' => $items,
+                // Data baru untuk dashboard
+                'totalUsers' => $totalUsers,
+                'totalTransactions' => $totalTransactions,
+                'totalIncome' => $totalIncome,
+                'totalProducts' => $totalProducts,
             ]);
         }
-        elseif (auth()->user()->hasRole('customer')) {
+        elseif (Auth::user()->hasRole('customer')) {
             if (empty($tr) || $tr == NULL) {
                 return redirect()->route('fe.alamat');
             } else {

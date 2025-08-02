@@ -65,7 +65,7 @@ class ProductController extends Controller
         $dt->save();
 
         Alert::success('Data Berhasil di Tambahkan!');
-        return redirect()->route('admin.products.index');
+        return redirect()->route('home');
     }
 
     /**
@@ -126,7 +126,7 @@ class ProductController extends Controller
         $dt->update();
 
         Alert::success('Data Berhasil Terupdate!');
-        return redirect()->route('admin.products.index');
+        return redirect()->route('home');
     }
 
     /**

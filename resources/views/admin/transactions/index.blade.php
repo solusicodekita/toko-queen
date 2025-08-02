@@ -63,28 +63,25 @@
                         </td>
                         <td>{{ $dt->updated_at ? $dt->updated_at : $dt->created_at }}</td>
                         <td class="text-center">
-                            <form action="{{ route('admin.transactions.destroy', $dt->id) }}" class="row" method="POST">
-                                @method('DELETE')
-                                @csrf
-                                <div class="col-md-3">
-                                    <a class="btn btn-info btn-sm" href="{{ route('admin.transactions.show', $dt->id) }}">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <a class="btn btn-info btn-sm" href="#" title="View Details">
                                         <i class="fas fa-search"></i>
                                     </a>
                                 </div>
-                                <div class="col-md-3">
-                                    <a class="btn btn-success btn-sm" href="{{ route('admin.order_products.show', $dt->id) }}">
+                                <div class="col-md-4">
+                                    <a class="btn btn-success btn-sm" href="#" title="View Products">
                                         <i class="fas fa-clipboard-list"></i>
                                     </a>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-4">
                                 @if ($dt->status != 'CANCEL' && $dt->payment_status != 4)
-                                    <button class="btn btn-danger btn-sm" type="submit">
+                                    <button class="btn btn-danger btn-sm" type="button" title="Delete">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 @endif
                                 </div>
-
-                            </form>
+                            </div>
                         </td>
                     </tr>
                     @endforeach

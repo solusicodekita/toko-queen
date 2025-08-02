@@ -2,7 +2,7 @@
         <!-- Modal Profile -->
         <div class="modal fade" id="profile" tabindex="-1" aria-labelledby="profile" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-                <form class="modal-content" action="{{ route('admin.profile.upload') }}" method="POST" enctype="multipart/form-data">
+                <form class="modal-content" action="#" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="modal-header">
                         <h1 class="modal-title fs-5" id="profile">Photo Profile</h1>

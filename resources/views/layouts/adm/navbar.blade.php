@@ -1,41 +1,69 @@
 
-        <nav class="main-header navbar navbar-expand navbar-white navbar-dark bg-dark border-bottom-0">
-            <!-- Left navbar links -->
-            <ul class="navbar-nav">
-                <li class="nav-item">
-                    <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
-                </li>
-                {{-- <li class="nav-item d-none d-sm-inline-block">
-                    <a href="{{ asset('admin') }}" class="nav-link">Home</a>
-                </li> --}}
-            </ul>
-
-            <!-- Right navbar links -->
-            <ul class="navbar-nav ml-auto">
-                @if(count(config('app.available_locales', [])) > 1)
-                    <li class="nav-item dropdown">
-                        <a class="nav-link" data-toggle="dropdown" href="#" aria-expanded="true">
-                            <i class="fas fa-language"></i>
-                        </a>
-                        <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right" style="left: inherit; right: 0px;">
-                            <span class="dropdown-item dropdown-header">
-                                {{ app()->getLocale() == 'id' ? strtoupper(trans('header.indo')) : strtoupper(trans('header.ing')) }}
-                            </span>
-                            <div class="dropdown-divider"></div>
-                            <a href="{{ route('switch_language','id') }}" class="dropdown-item">
-                                <i class="fas fa-language mr-2"></i> {{ trans('header.indo') }}
-                            </a>
-                            <div class="dropdown-divider"></div>
-                            <a href="{{ route('switch_language','en') }}" class="dropdown-item">
-                                <i class="fas fa-language mr-2"></i> {{ trans('header.ing') }}
-                            </a>
-                        </div>
-                    </li>
-                @endif
-                <li class="nav-item">
-                    <a class="nav-link" data-widget="fullscreen" href="#" role="button">
-                        <i class="fas fa-expand-arrows-alt"></i>
+        <nav class="navbar">
+            <div class="container-fluid">
+                <div class="navbar-brand">
+                    <a class="navbar-brand d-flex align-items-center" href="{{ url('/') }}">
+                        <img src="{{ asset('images/tokoqueen2.png') }}" alt="Toko Queen Logo" class="logo-img">
+                        <span class="brand-text">Toko Queen Admin</span>
                     </a>
-                </li>
-            </ul>
+                </div>
+                
+                <ul class="navbar-nav ms-auto">
+                    @if(count(config('app.available_locales', [])) > 1)
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-globe"></i>
+                                {{ app()->getLocale() == 'id' ? 'ID' : 'EN' }}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#">
+                                    <i class="fas fa-flag me-2"></i>Indonesia
+                                </a></li>
+                                <li><a class="dropdown-item" href="#">
+                                    <i class="fas fa-flag me-2"></i>English
+                                </a></li>
+                            </ul>
+                        </li>
+                    @endif
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user-circle"></i>
+                            {{ Auth::user()->name }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{{ route('home') }}">
+                                <i class="fas fa-user me-2"></i>Profil
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item text-danger">
+                                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="toggleFullscreen()" title="Fullscreen">
+                            <i class="fas fa-expand"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </nav>
+
+<script>
+function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+    } else {
+        if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    }
+}
+</script>

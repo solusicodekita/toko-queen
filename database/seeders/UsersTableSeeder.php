@@ -21,9 +21,9 @@ class UsersTableSeeder extends Seeder
     {
         $admin = User::create([
             'firstname' => 'Admin',
-            'lastname' => 'Nita Jaya Catering',
+            'lastname' => 'Toko Queen',
             'username' => 'admin',
-            'email' => 'admin@nitajayacatering.com',
+            'email' => 'admin@tokoqueen.com',
             'password' => bcrypt('admin123'),
             'phone' => '85767113554',
             'email_verified_at' => now(),
@@ -36,9 +36,9 @@ class UsersTableSeeder extends Seeder
 
         $superadmin = User::create([
             'firstname' => 'Super Admin',
-            'lastname' => 'Nita Jaya Catering',
+            'lastname' => 'Toko Queen',
             'username' => 'superadmin',
-            'email' => 'superadmin@nitajayacatering.com',
+            'email' => 'superadmin@tokoqueen.com',
             'password' => bcrypt('superadmin123'),
             'phone' => '85767113554',
             'email_verified_at' => now(),
@@ -51,7 +51,7 @@ class UsersTableSeeder extends Seeder
 
          $sidqi = User::create([
             'firstname' => 'Sidqi',
-            'lastname' => 'Nita Jaya Catering',
+            'lastname' => 'Toko Queen',
             'username' => 'sidqi',
             'email' => 'sidqi@gmail.com',
             'password' => bcrypt('12345678'),

@@ -16,7 +16,7 @@
         <div class="card-header">
             <h3 class="card-title">{{ trans('menu.order_products.title') }}</h3>
             <div class="card-tools">
-                <a href="{{ route('admin.transactions.index') }}" class="btn btn-danger btn-sm">Kembali</a>
+                <a href="{{ route('home') }}" class="btn btn-danger btn-sm">Kembali</a>
                 {{-- <a href="{{ route('admin.order_products.edit', $tr->id) }}" class="btn btn-success btn-sm">{{ trans('global.add')." ".trans('menu.order_products.title') }}</a> --}}
             </div>
         </div>
